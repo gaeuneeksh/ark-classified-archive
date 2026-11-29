@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARK PROJECT | 기밀 기록 보관소</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e9edf0;color:#202b34;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif}
+header{background:#17232d;color:#fff;padding:22px 20px;border-bottom:4px solid #8c3434}
+.top{font-size:10px;letter-spacing:2px;color:#aebbc5}
+h1{font-size:29px;letter-spacing:2px;margin:17px 0 4px}
+.sub{font-size:11px;color:#aebbc5;letter-spacing:1px}
+.notice{background:#7d3030;color:white;padding:9px 20px;font-size:11px;letter-spacing:1px}
+main{max-width:760px;margin:auto;padding:18px 14px}
+.section{font-size:11px;letter-spacing:1.5px;color:#697782;margin:22px 0 10px;font-weight:bold}
+.panel{background:white;border:1px solid #cbd3d9;border-radius:5px;padding:17px;margin-bottom:13px;box-shadow:0 2px 5px #17232d0b}
+.label{font-size:10px;color:#7a8790;letter-spacing:1px}
+.subject{background:#202e39;color:white;padding:20px;border-radius:4px}
+.subject h2{font-size:30px;margin:8px 0}
+.subject p{font-size:13px;color:#c2cbd2;margin:5px 0}
+.status{display:inline-block;background:#873838;color:white;font-size:10px;padding:6px 9px;margin-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.stat{background:#f0f3f5;padding:12px}
+.stat small{display:block;color:#7a8790;font-size:10px;margin-bottom:7px}
+.stat b{font-size:13px}
+.doc{width:100%;text-align:left;background:white;border:1px solid #cbd3d9;border-radius:4px;padding:15px;margin-bottom:8px;color:#26343e;display:flex;justify-content:space-between;align-items:center;font-size:13px;cursor:pointer}
+.doc:active{background:#e9eef2}
+.doc small{display:block;color:#84909a;font-size:10px;margin-top:5px}
+.doc em{font-size:10px;color:#8b3838;font-style:normal}
+#detail{display:none}
+.back{border:0;background:#263744;color:white;padding:11px 16px;border-radius:3px;margin-bottom:15px}
+.paper{background:#fff;border:1px solid #cbd3d9;padding:20px;min-height:300px}
+.paper h2{font-size:20px;border-bottom:2px solid #263744;padding-bottom:13px}
+.paper p{font-size:13px;line-height:2;color:#37434c}
+.paper .red{color:#913b3b;font-weight:bold}
+.stamp{border:2px solid #963d3d;color:#963d3d;display:inline-block;padding:6px 12px;font-size:12px;font-weight:bold;transform:rotate(-3deg);margin:10px 0}
+footer{text-align:center;padding:25px;color:#8b969e;font-size:10px;line-height:2}
+</style>
+</head>
+<body>
+<header>
+<div class="top">UNITED STATES GOVERNMENT · INTERNAL ARCHIVE</div>
+<h1>ARK PROJECT</h1>
+<div class="sub">국가 기밀 생체 연구 기록 보관 시스템</div>
+</header>
+<div class="notice">● 1급 기밀 자료 · 인가된 인원 외 열람 금지</div>
+<main>
+<div id="home">
+<div class="section">SUBJECT IDENTIFICATION / 실험체 식별 정보</div>
+<div class="subject">
+<div class="label">SUBJECT NO. 001</div>
+<h2>ARK-01</h2>
+<p>애쉬튼 밀러 / ASHTON MILLER</p>
+<div class="status">폐기 검토 대상 · 생존</div>
+<div class="grid">
+<div class="stat"><small>실험체 상태</small><b>신체 붕괴 진행 중</b></div>
+<div class="stat"><small>관리 등급</small><b>최고 기밀</b></div>
+<div class="stat"><small>식별 코드</small><b>ARK-01</b></div>
+<div class="stat"><small>기록 상태</small><b>열람 제한</b></div>
+</div>
+</div>
+<div class="section">CLASSIFIED DOCUMENTS / 기밀 문서 목록</div>
+<button class="doc" onclick="openDoc(0)">01. 실험체 인적 사항 <em>열람 가능 →</em></button>
+<button class="doc" onclick="openDoc(1)">02. ARK 프로젝트 개요 <em>열람 가능 →</em></button>
+<button class="doc" onclick="openDoc(2)">03. 실험 진행 경과 보고서 <em>열람 가능 →</em></button>
+<button class="doc" onclick="openDoc(3)">04. 신체 변화 관찰 기록 <em>열람 가능 →</em></button>
+<button class="doc" onclick="openDoc(4)">05. 심리 상태 평가 보고서 <em>열람 가능 →</em></button>
+<button class="doc" onclick="openDoc(5)">06. 사고 및 통제 실패 기록 <em>열람 가능 →</em></button>
+<button class="doc" onclick="openDoc(6)">07. 실험체 폐기 검토 보고서 <em>열람 가능 →</em></button>
+<button class="doc" onclick="openDoc(7)">08. 최종 처분 명령서 <em>열람 제한 →</em></button>
+<button class="doc" onclick="openDoc(8)">09. 삭제된 기록 <em>파일 손상 →</em></button>
+<div class="section">SYSTEM INFORMATION</div>
+<div class="panel">
+<div class="label">ARCHIVE STATUS</div>
+<p style="font-size:12px;line-height:1.9">기록 서버 정상 작동 중<br>외부 접속 기록 감시 중<br>문서 최종 갱신: 2023. 11. 30.</p>
+</div>
+</div>
+<div id="detail">
+<button class="back" onclick="goHome()">← 문서 목록으로</button>
+<div class="paper">
+<div class="label" id="docno"></div>
+<h2 id="doctitle"></h2>
+<div class="stamp" id="docstamp">기밀 문서</div>
+<div id="docbody"></div>
+</div>
+</div>
+</메인>
+<footer>
+ARK 프로젝트 · 기밀 정부 아카이브<br>
+본 자료는 가상의 세계관을 위해 제작된 창작 문서입니다.<br>
+무단 배포 금지
+</footer>
+<스크립트>
+const docs=[
+["문서 001 / 인적 사항","실험체 기본 인적 사항",`<p><b>성명:</b> 애쉬튼 밀러 (Ashton Miller)</p><p><b>나이:</b> 34세</p><p><b>성별:</b> 남성</p><p><b>신장:</b> 190cm</p><p><b>식별 코드:</b> ARK-01</p><p><b>신분:</b> ARK 프로젝트 최종 생존 실험체</p><p><b>현재 상태:</b> 실험 부작용으로 인한 신체 붕괴 진행 중</p><p class="red">※ 본 실험체의 생체 데이터는 최고 기밀로 분류한다.</p>',
+["문서 002 / 프로젝트 개요","ARK 프로젝트 개요",`<p><b>프로젝트명:</b> ARK PROJECT</p><p><b>분류:</b> 국가 주도 비공개 생체 연구</p><p><b>목적:</b> ████████████████████</p><p>본 프로젝트는 정부 산하 연구기관의 지휘 아래 진행되었다. 연구의 세부 목적 및 참여 기관은 별도 보안 등급으로 관리한다.</p><p class="red">※ 외부 기관에 프로젝트의 존재를 공개하는 행위를 금지한다.</p>',
+["문서 003 / 실험 경과","실험 진행 경과 보고서",`<p><b>대상:</b> ARK-01</p><p><b>보고 구분:</b> 실험 진행 현황</p><p>초기 실험 단계에서 대상은 반복적인 생체 반응을 보였다. 이후 진행된 추가 실험에서 예상 범위를 벗어난 신체 변화가 관찰되었다.</p><p>일부 실험 기록은 상위 관리 기관의 지시에 따라 별도 보관 중이다.</p><p class="red">세부 투약 기록: 열람 권한 없음.</p>',
+["문서 004 / 신체 관찰","신체 변화 및 부작용 관찰 기록",`<p><b>대상:</b> ARK-01</p><p><b>관찰 항목:</b> 신체 기능 및 생체 반응</p><p>대상에게서 지속적인 신체 기능 저하가 확인되었다. 증상은 일시적으로 완화되는 양상을 보이나, 일정 시간이 경과한 후 재발하는 것으로 기록되었다.</p><p>현재 신체 붕괴 진행 여부를 지속적으로 관찰할 필요가 있다.</p><p class="red">현재 상태: 악화 추세.</p>',
+["문서 005 / 심리 평가","심리 상태 평가 보고서",`<p><b>대상:</b> ARK-01</p><p>대상은 연구진의 질문에 제한적으로 반응하며, 외부 자극에 대한 경계심을 보인다.</p><p>반복적인 실험 환경으로 인해 정서적 불안정성이 관찰되었다. 다만 대상의 판단 능력 및 의사소통 능력은 유지되고 있는 것으로 평가된다.</p><p>대상과 연구진 사이의 접촉은 지정된 담당자 외 제한할 것을 권고한다.</p>',
+["문서 006 / 사고 기록","사건 및 통제 실패 기록",`<p><b>사건 분류:</b> 내부 보안 사고</p><p><b>관련 대상:</b> ARK-01</p><p>연구시설 내부에서 비정상적인 상황이 발생했다. 당시의 상세한 상황 및 책임 소재는 현재 조사 중이다.</p><p>사건 관련 영상 및 출입 기록 일부가 보존되지 않은 것으로 확인되었다.</p><p class="red">원본 기록 일부는 상위 명령으로 봉인되었다.</p>',
+["문서 007 / 폐기 검토","실험체 폐기 검토 보고서",`<p><b>검토 대상:</b> ARK-01</p><p><b>검토 사유:</b> 실험 부작용 및 통제 가능성 재평가</p><p>대상의 신체 상태가 지속적으로 악화됨에 따라 실험체의 유지 여부를 재검토한다.</p><p>폐기 여부는 최종 승인권자의 결정에 따른다.</p><p class="red">최종 결정: 승인 대기.</p>',
+["문서 008 / 최종 처분","최종 처분 명령서",`<div class="stamp">접근 권한 부족</div><p>본 문서는 최고 보안 등급으로 지정되어 있습니다.</p><p>현재 계정에는 해당 기록을 열람할 권한이 없습니다.</p><p class="red">인가되지 않은 접근 시도가 기록되었습니다.</p>',
+["문서 009 / 삭제 기록","복구 불가능한 기록",`<div class="stamp">FILE CORRUPTED</div><p>원본 데이터가 삭제되었거나 손상되었습니다.</p><p>복구 요청은 상위 관리 기관에 의해 반려되었습니다.</p><p>삭제 일시: ████████████</p><p class="red">이 기록에 접근한 마지막 계정은 확인되지 않았습니다.</p>`]
+];
+함수 openDoc(i){
+if(i===7|i===8){
+document.getElementById("docstamp").텍스트콘텐츠=i===7접근 제한":"파일 손상";
+}else{
+document.getElementById("docstamp").textContent="기밀 문서";
+}
+document.getElementById("docno").textContent= docs[i][0];
+document.getElementById("docitle").텍스트 내용 = docs[i][1];
+document.getElementById("docbody").innerHTML=docs[i][2];
+document.getElementById("집").style.display="없음";
+document.getElementById("detail").style.display="block";
+window.scrollTo(0,0);
+}
+함수 goHome(){
+document.getElementById("detail").style.display="없음";
+document.getElementById("홈").style.display="block";
+window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
