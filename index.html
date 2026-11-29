@@ -4,123 +4,512 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARK PROJECT | 기밀 기록 보관소</title>
+<title>ARK 기밀자료 통합관리 시스템</title>
 <style>
+:root {
+  --navy:#14263b;
+  --navy2:#203a55;
+  --blue:#315b7d;
+  --bg:#edf1f5;
+  --line:#d5dce4;
+  --text:#202b36;
+  --muted:#687786;
+  --red:#a33d3d;
+  --green:#327052;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#e9edf0;color:#202b34;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif}
-header{background:#17232d;color:#fff;padding:22px 20px;border-bottom:4px solid #8c3434}
-.top{font-size:10px;letter-spacing:2px;color:#aebbc5}
-h1{font-size:29px;letter-spacing:2px;margin:17px 0 4px}
-.sub{font-size:11px;color:#aebbc5;letter-spacing:1px}
-.notice{background:#7d3030;color:white;padding:9px 20px;font-size:11px;letter-spacing:1px}
-main{max-width:760px;margin:auto;padding:18px 14px}
-.section{font-size:11px;letter-spacing:1.5px;color:#697782;margin:22px 0 10px;font-weight:bold}
-.panel{background:white;border:1px solid #cbd3d9;border-radius:5px;padding:17px;margin-bottom:13px;box-shadow:0 2px 5px #17232d0b}
-.label{font-size:10px;color:#7a8790;letter-spacing:1px}
-.subject{background:#202e39;color:white;padding:20px;border-radius:4px}
-.subject h2{font-size:30px;margin:8px 0}
-.subject p{font-size:13px;color:#c2cbd2;margin:5px 0}
-.status{display:inline-block;background:#873838;color:white;font-size:10px;padding:6px 9px;margin-top:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
-.stat{background:#f0f3f5;padding:12px}
-.stat small{display:block;color:#7a8790;font-size:10px;margin-bottom:7px}
-.stat b{font-size:13px}
-.doc{width:100%;text-align:left;background:white;border:1px solid #cbd3d9;border-radius:4px;padding:15px;margin-bottom:8px;color:#26343e;display:flex;justify-content:space-between;align-items:center;font-size:13px;cursor:pointer}
-.doc:active{background:#e9eef2}
-.doc small{display:block;color:#84909a;font-size:10px;margin-top:5px}
-.doc em{font-size:10px;color:#8b3838;font-style:normal}
-#detail{display:none}
-.back{border:0;background:#263744;color:white;padding:11px 16px;border-radius:3px;margin-bottom:15px}
-.paper{background:#fff;border:1px solid #cbd3d9;padding:20px;min-height:300px}
-.paper h2{font-size:20px;border-bottom:2px solid #263744;padding-bottom:13px}
-.paper p{font-size:13px;line-height:2;color:#37434c}
-.paper .red{color:#913b3b;font-weight:bold}
-.stamp{border:2px solid #963d3d;color:#963d3d;display:inline-block;padding:6px 12px;font-size:12px;font-weight:bold;transform:rotate(-3deg);margin:10px 0}
-footer{text-align:center;padding:25px;color:#8b969e;font-size:10px;line-height:2}
+body{
+  margin:0;
+  font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  font-size:13px;
+}
+.top{
+  background:var(--navy);
+  color:white;
+  padding:17px 24px;
+  border-bottom:4px solid #8296a9;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+.emblem{
+  width:43px;height:43px;
+  border:1px solid #a9b9c8;
+  display:flex;align-items:center;justify-content:center;
+  font-size:21px;font-weight:bold;
+  color:#e4edf5;
+}
+.brand small{
+  display:block;
+  color:#c2cfdb;
+  font-size:10px;
+  letter-spacing:1.5px;
+  margin-bottom:5px;
+}
+.brand h1{
+  font-size:19px;
+  margin:0;
+  font-weight:600;
+  letter-spacing:-.5px;
+}
+.top-info{
+  margin-top:15px;
+  border-top:1px solid #40556a;
+  padding-top:10px;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  color:#dce5ed;
+  font-size:11px;
+}
+.top-info strong{color:#fff}
+.layout{
+  display:grid;
+  grid-template-columns:205px minmax(0,1fr);
+  min-height:calc(100vh - 120px);
+}
+aside{
+  background:#e1e7ed;
+  border-right:1px solid #cbd4dd;
+  padding:19px 12px;
+}
+.menu-title{
+  color:#657585;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1px;
+  padding:8px 10px;
+}
+.menu{
+  display:block;
+  width:100%;
+  text-align:left;
+  border:0;
+  background:transparent;
+  padding:12px 10px;
+  color:#344657;
+  font-size:12px;
+  cursor:pointer;
+  border-bottom:1px solid #d1d9e1;
+}
+.menu:hover,.menu.active{
+  background:#fff;
+  color:#173c5b;
+  font-weight:bold;
+  border-left:3px solid var(--blue);
+}
+main{padding:25px;min-width:0}
+.breadcrumb{
+  color:#778594;
+  font-size:11px;
+  margin-bottom:17px;
+}
+.page-title{
+  font-size:21px;
+  font-weight:700;
+  margin:0 0 6px;
+  color:#1d3043;
+}
+.subtitle{color:#718091;font-size:12px;margin-bottom:23px}
+.section{
+  background:#fff;
+  border:1px solid var(--line);
+  margin-bottom:17px;
+}
+.section-head{
+  background:#f5f7f9;
+  border-bottom:1px solid var(--line);
+  padding:12px 15px;
+  font-weight:bold;
+  color:#2c4053;
+  font-size:13px;
+}
+.section-body{padding:16px}
+.subject{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:0;
+}
+.subject div{
+  padding:12px;
+  border-right:1px solid #e5e9ed;
+}
+.subject div:last-child{border:0}
+.subject label{
+  display:block;
+  color:#748291;
+  font-size:10px;
+  margin-bottom:7px;
+}
+.subject strong{font-size:14px;color:#263d52}
+.status{
+  display:inline-block;
+  padding:4px 8px;
+  background:#f7e9e9;
+  color:#963c3c;
+  border:1px solid #e8caca;
+  font-size:11px;
+  font-weight:bold;
+}
+.table-wrap{overflow-x:auto}
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:530px;
+}
+th{
+  background:#edf1f5;
+  color:#45596b;
+  font-weight:bold;
+  font-size:11px;
+  padding:11px 10px;
+  border-bottom:1px solid #cbd4dd;
+  text-align:left;
+}
+td{
+  padding:13px 10px;
+  border-bottom:1px solid #e5e9ed;
+  font-size:12px;
+}
+tr:last-child td{border-bottom:0}
+.doc-row{cursor:pointer}
+.doc-row:hover{background:#f5f8fb}
+.doc-code{color:#526c83;font-family:monospace}
+.doc-name{font-weight:bold;color:#263d52}
+.access{
+  display:inline-block;
+  padding:4px 8px;
+  font-size:10px;
+  border:1px solid #cbd8e3;
+  color:#315b7d;
+  background:#f1f5f8;
+}
+.access.restricted{
+  color:#9b3e3e;
+  border-color:#e3caca;
+  background:#fbf1f1;
+}
+.notice{
+  font-size:11px;
+  color:#718091;
+  line-height:1.8;
+}
+.footer{
+  padding:15px 20px;
+  background:#e1e7ed;
+  border-top:1px solid #cbd4dd;
+  color:#758291;
+  text-align:center;
+  font-size:10px;
+}
+.overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(10,22,35,.65);
+  z-index:10;
+  padding:20px;
+  overflow-y:auto;
+  align-items:flex-start;
+  justify-content:center;
+}
+.overlay.show{display:flex}
+.document{
+  background:white;
+  width:100%;
+  max-width:760px;
+  margin:35px auto;
+  border:1px solid #9baaba;
+  box-shadow:0 10px 40px #0004;
+}
+.doc-top{
+  background:var(--navy);
+  color:white;
+  padding:17px 20px;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+}
+.doc-top small{color:#c6d2dd;font-size:10px}
+.doc-top h2{font-size:16px;margin:5px 0 0}
+.close{
+  background:transparent;
+  color:white;
+  border:1px solid #8295a8;
+  padding:7px 11px;
+  cursor:pointer;
+}
+.doc-content{padding:22px}
+.doc-meta{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border:1px solid var(--line);
+  margin-bottom:22px;
+}
+.doc-meta div{padding:11px;border-bottom:1px solid var(--line)}
+.doc-meta label{display:block;color:#788795;font-size:10px;margin-bottom:5px}
+.doc-meta strong{font-size:12px}
+.doc-content h3{
+  font-size:13px;
+  border-left:3px solid #526f89;
+  padding-left:9px;
+  margin:22px 0 10px;
+}
+.doc-content p,.doc-content li{
+  font-size:12px;
+  line-height:1.9;
+  color:#354656;
+}
+.doc-content ul{padding-left:20px}
+.stamp{
+  margin-top:25px;
+  border:1px solid #d5dce4;
+  padding:15px;
+  color:#7c8995;
+  font-size:11px;
+  text-align:right;
+}
+.locked{
+  text-align:center;
+  padding:55px 20px;
+}
+.locked .lock-icon{font-size:35px;color:#9c4b4b}
+.locked h3{border:0;padding:0;font-size:17px}
+.locked p{color:#7b8793}
+@media(max-width:700px){
+  .layout{grid-template-columns:1fr}
+  aside{border-right:0;border-bottom:1px solid #cbd4dd;padding:8px}
+  .menu-title{display:none}
+  .menu-list{display:flex;overflow-x:auto}
+  .menu{white-space:nowrap;width:auto;border-bottom:0}
+  main{padding:16px}
+  .subject{grid-template-columns:1fr}
+  .subject div{border-right:0;border-bottom:1px solid #e5e9ed}
+  .top{padding:15px}
+  .brand h1{font-size:16px}
+}
 </style>
 </head>
 <body>
-<header>
-<div class="top">UNITED STATES GOVERNMENT · INTERNAL ARCHIVE</div>
-<h1>ARK PROJECT</h1>
-<div class="sub">국가 기밀 생체 연구 기록 보관 시스템</div>
+
+<header class="top">
+  <div class="brand">
+    <div class="emblem">國</div>
+    <div>
+      <small>ARK CLASSIFIED INFORMATION SYSTEM</small>
+      <h1>기밀자료 통합관리 시스템</h1>
+    </div>
+  </div>
+  <div class="top-info">
+    <span>보안등급 : <strong>대외비 / 접근통제</strong></span>
+    <span>접속 상태 : <strong>보안 연결 확인</strong></span>
+    <span>시스템 구분 : <strong>내부 행정망</strong></span>
+  </div>
 </header>
-<div class="notice">● 1급 기밀 자료 · 인가된 인원 외 열람 금지</div>
-<main>
-<div id="home">
-<div class="section">SUBJECT IDENTIFICATION / 실험체 식별 정보</div>
-<div class="subject">
-<div class="label">SUBJECT NO. 001</div>
-<h2>ARK-01</h2>
-<p>애쉬튼 밀러 / ASHTON MILLER</p>
-<div class="status">폐기 검토 대상 · 생존</div>
-<div class="grid">
-<div class="stat"><small>실험체 상태</small><b>신체 붕괴 진행 중</b></div>
-<div class="stat"><small>관리 등급</small><b>최고 기밀</b></div>
-<div class="stat"><small>식별 코드</small><b>ARK-01</b></div>
-<div class="stat"><small>기록 상태</small><b>열람 제한</b></div>
+
+<div class="layout">
+  <aside>
+    <div class="menu-title">SYSTEM MENU</div>
+    <div class="menu-list">
+      <button class="menu active" onclick="showHome()">■ 자료실 메인</button>
+      <button class="menu" onclick="showHome()">01. 실험체 자료</button>
+      <button class="menu" onclick="showHome()">02. 프로젝트 자료</button>
+      <button class="menu" onclick="showHome()">03. 실험 기록</button>
+      <button class="menu" onclick="showHome()">04. 폐기 문서</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="breadcrumb">HOME &gt; 기밀자료 관리 &gt; 실험체 자료</div>
+    <h2 class="page-title">실험체 자료 열람</h2>
+    <div class="subtitle">ARK 프로젝트 관련 등록 자료 및 문서 열람 관리</div>
+
+    <section class="section">
+      <div class="section-head">대상 식별 정보</div>
+      <div class="subject">
+        <div>
+          <label>대상자 명칭</label>
+          <strong>ASHTON MILLER</strong>
+        </div>
+        <div>
+          <label>식별 코드</label>
+          <strong>ARK-01</strong>
+        </div>
+        <div>
+          <label>현재 상태</label>
+          <span class="status">신체 붕괴 진행 중</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">등록 문서 목록</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>문서번호</th>
+              <th>문서명</th>
+              <th>보안등급</th>
+              <th>열람 권한</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="doc-row" onclick="openDoc('personal')">
+              <td class="doc-code">ARK-001</td>
+              <td class="doc-name">인적 사항</td>
+              <td>대외비</td>
+              <td><span class="access">열람 가능</span></td>
+            </tr>
+            <tr class="doc-row" onclick="openDoc('project')">
+              <td class="doc-code">ARK-002</td>
+              <td class="doc-name">프로젝트 개요</td>
+              <td>대외비</td>
+              <td><span class="access">열람 가능</span></td>
+            </tr>
+            <tr class="doc-row" onclick="openDoc('result')">
+              <td class="doc-code">ARK-003</td>
+              <td class="doc-name">실험 결과</td>
+              <td>1급 기밀</td>
+              <td><span class="access">열람 가능</span></td>
+            </tr>
+            <tr class="doc-row" onclick="openDoc('disposal')">
+              <td class="doc-code">ARK-004</td>
+              <td class="doc-name">폐기 관련 문서</td>
+              <td>특별 취급</td>
+              <td><span class="access restricted">접근 제한</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">자료 열람 안내</div>
+      <div class="section-body notice">
+        본 자료는 ARK 프로젝트 관련 내부 관리 문서로 분류된다.<br>
+        승인된 접근 권한이 없는 자료의 열람 및 외부 반출을 금지한다.<br>
+        모든 문서의 내용은 관리 규정에 따라 별도 보관된다.
+      </div>
+    </section>
+  </main>
 </div>
-</div>
-<div class="section">CLASSIFIED DOCUMENTS / 기밀 문서 목록</div>
-<button class="doc" onclick="openDoc(0)">01. 실험체 인적 사항 <em>열람 가능 →</em></button>
-<button class="doc" onclick="openDoc(1)">02. ARK 프로젝트 개요 <em>열람 가능 →</em></button>
-<button class="doc" onclick="openDoc(2)">03. 실험 진행 경과 보고서 <em>열람 가능 →</em></button>
-<button class="doc" onclick="openDoc(3)">04. 신체 변화 관찰 기록 <em>열람 가능 →</em></button>
-<button class="doc" onclick="openDoc(4)">05. 심리 상태 평가 보고서 <em>열람 가능 →</em></button>
-<button class="doc" onclick="openDoc(5)">06. 사고 및 통제 실패 기록 <em>열람 가능 →</em></button>
-<button class="doc" onclick="openDoc(6)">07. 실험체 폐기 검토 보고서 <em>열람 가능 →</em></button>
-<button class="doc" onclick="openDoc(7)">08. 최종 처분 명령서 <em>열람 제한 →</em></button>
-<button class="doc" onclick="openDoc(8)">09. 삭제된 기록 <em>파일 손상 →</em></button>
-<div class="section">SYSTEM INFORMATION</div>
-<div class="panel">
-<div class="label">ARCHIVE STATUS</div>
-<p style="font-size:12px;line-height:1.9">기록 서버 정상 작동 중<br>외부 접속 기록 감시 중<br>문서 최종 갱신: 2023. 11. 30.</p>
-</div>
-</div>
-<div id="detail">
-<button class="back" onclick="goHome()">← 문서 목록으로</button>
-<div class="paper">
-<div class="label" id="docno"></div>
-<h2 id="doctitle"></h2>
-<div class="stamp" id="docstamp">기밀 문서</div>
-<div id="docbody"></div>
-</div>
-</div>
-</메인>
-<footer>
-ARK 프로젝트 · 기밀 정부 아카이브<br>
-본 자료는 가상의 세계관을 위해 제작된 창작 문서입니다.<br>
-무단 배포 금지
+
+<footer class="footer">
+  ARK CLASSIFIED INFORMATION SYSTEM · INTERNAL USE ONLY<br>
+  본 시스템 및 수록된 모든 기관·프로젝트·인물 정보는 창작 설정입니다.
 </footer>
-<스크립트>
-const docs=[
-["문서 001 / 인적 사항","실험체 기본 인적 사항",`<p><b>성명:</b> 애쉬튼 밀러 (Ashton Miller)</p><p><b>나이:</b> 34세</p><p><b>성별:</b> 남성</p><p><b>신장:</b> 190cm</p><p><b>식별 코드:</b> ARK-01</p><p><b>신분:</b> ARK 프로젝트 최종 생존 실험체</p><p><b>현재 상태:</b> 실험 부작용으로 인한 신체 붕괴 진행 중</p><p class="red">※ 본 실험체의 생체 데이터는 최고 기밀로 분류한다.</p>',
-["문서 002 / 프로젝트 개요","ARK 프로젝트 개요",`<p><b>프로젝트명:</b> ARK PROJECT</p><p><b>분류:</b> 국가 주도 비공개 생체 연구</p><p><b>목적:</b> ████████████████████</p><p>본 프로젝트는 정부 산하 연구기관의 지휘 아래 진행되었다. 연구의 세부 목적 및 참여 기관은 별도 보안 등급으로 관리한다.</p><p class="red">※ 외부 기관에 프로젝트의 존재를 공개하는 행위를 금지한다.</p>',
-["문서 003 / 실험 경과","실험 진행 경과 보고서",`<p><b>대상:</b> ARK-01</p><p><b>보고 구분:</b> 실험 진행 현황</p><p>초기 실험 단계에서 대상은 반복적인 생체 반응을 보였다. 이후 진행된 추가 실험에서 예상 범위를 벗어난 신체 변화가 관찰되었다.</p><p>일부 실험 기록은 상위 관리 기관의 지시에 따라 별도 보관 중이다.</p><p class="red">세부 투약 기록: 열람 권한 없음.</p>',
-["문서 004 / 신체 관찰","신체 변화 및 부작용 관찰 기록",`<p><b>대상:</b> ARK-01</p><p><b>관찰 항목:</b> 신체 기능 및 생체 반응</p><p>대상에게서 지속적인 신체 기능 저하가 확인되었다. 증상은 일시적으로 완화되는 양상을 보이나, 일정 시간이 경과한 후 재발하는 것으로 기록되었다.</p><p>현재 신체 붕괴 진행 여부를 지속적으로 관찰할 필요가 있다.</p><p class="red">현재 상태: 악화 추세.</p>',
-["문서 005 / 심리 평가","심리 상태 평가 보고서",`<p><b>대상:</b> ARK-01</p><p>대상은 연구진의 질문에 제한적으로 반응하며, 외부 자극에 대한 경계심을 보인다.</p><p>반복적인 실험 환경으로 인해 정서적 불안정성이 관찰되었다. 다만 대상의 판단 능력 및 의사소통 능력은 유지되고 있는 것으로 평가된다.</p><p>대상과 연구진 사이의 접촉은 지정된 담당자 외 제한할 것을 권고한다.</p>',
-["문서 006 / 사고 기록","사건 및 통제 실패 기록",`<p><b>사건 분류:</b> 내부 보안 사고</p><p><b>관련 대상:</b> ARK-01</p><p>연구시설 내부에서 비정상적인 상황이 발생했다. 당시의 상세한 상황 및 책임 소재는 현재 조사 중이다.</p><p>사건 관련 영상 및 출입 기록 일부가 보존되지 않은 것으로 확인되었다.</p><p class="red">원본 기록 일부는 상위 명령으로 봉인되었다.</p>',
-["문서 007 / 폐기 검토","실험체 폐기 검토 보고서",`<p><b>검토 대상:</b> ARK-01</p><p><b>검토 사유:</b> 실험 부작용 및 통제 가능성 재평가</p><p>대상의 신체 상태가 지속적으로 악화됨에 따라 실험체의 유지 여부를 재검토한다.</p><p>폐기 여부는 최종 승인권자의 결정에 따른다.</p><p class="red">최종 결정: 승인 대기.</p>',
-["문서 008 / 최종 처분","최종 처분 명령서",`<div class="stamp">접근 권한 부족</div><p>본 문서는 최고 보안 등급으로 지정되어 있습니다.</p><p>현재 계정에는 해당 기록을 열람할 권한이 없습니다.</p><p class="red">인가되지 않은 접근 시도가 기록되었습니다.</p>',
-["문서 009 / 삭제 기록","복구 불가능한 기록",`<div class="stamp">FILE CORRUPTED</div><p>원본 데이터가 삭제되었거나 손상되었습니다.</p><p>복구 요청은 상위 관리 기관에 의해 반려되었습니다.</p><p>삭제 일시: ████████████</p><p class="red">이 기록에 접근한 마지막 계정은 확인되지 않았습니다.</p>`]
-];
-함수 openDoc(i){
-if(i===7|i===8){
-document.getElementById("docstamp").텍스트콘텐츠=i===7접근 제한":"파일 손상";
-}else{
-document.getElementById("docstamp").textContent="기밀 문서";
+
+<div class="overlay" id="overlay" onclick="outsideClose(event)">
+  <div class="document">
+    <div class="doc-top">
+      <div>
+        <small>ARK CLASSIFIED DOCUMENT</small>
+        <h2 id="docTitle">문서 열람</h2>
+      </div>
+      <button class="close" onclick="closeDoc()">닫기 ✕</button>
+    </div>
+    <div class="doc-content" id="docContent"></div>
+  </div>
+</div>
+
+<script>
+const docs = {
+  personal: {
+    title:"인적 사항",
+    code:"ARK-001",
+    level:"대외비",
+    body:`
+      <h3>Ⅰ. 기본 인적 사항</h3>
+      <div class="doc-meta">
+        <div><label>성명</label><strong>애쉬튼 밀러 (Ashton Miller)</strong></div>
+        <div><label>식별 코드</label><strong>ARK-01</strong></div>
+        <div><label>나이</label><strong>34세</strong></div>
+        <div><label>성별</label><strong>남성</strong></div>
+        <div><label>신장</label><strong>190cm</strong></div>
+        <div><label>신분</label><strong>ARK 프로젝트 최종 생존 실험체</strong></div>
+      </div>
+      <h3>Ⅱ. 외형 및 신체 특징</h3>
+      <p>금발과 짙은 푸른색 눈동자를 지닌 남성. 현재까지 확인된 외형적 특징은 별도 신체 관찰 기록에 따른다.</p>
+      <h3>Ⅲ. 현재 상태</h3>
+      <p>실험 부작용으로 인한 신체 붕괴 진행 중. 지속적인 상태 관찰이 요구됨.</p>
+      <div class="stamp">문서 관리번호 : ARK-001<br>자료 분류 : 대상자 기본 정보</div>`
+  },
+  project: {
+    title:"프로젝트 개요",
+    code:"ARK-002",
+    level:"대외비",
+    body:`
+      <h3>Ⅰ. 사업 개요</h3>
+      <p>ARK 프로젝트는 인체를 대상으로 한 비공개 연구 사업으로 분류된다. 본 문서는 해당 프로젝트의 기본 개요 및 대상 실험체 관련 자료를 관리하기 위해 작성되었다.</p>
+      <h3>Ⅱ. 대상 실험체</h3>
+      <p>ARK-01. 애쉬튼 밀러.</p>
+      <h3>Ⅲ. 프로젝트 진행 현황</h3>
+      <p>세부 연구 목적 및 진행 과정은 상위 보안 문서에 별도 기록한다.</p>
+      <h3>Ⅳ. 관리 사항</h3>
+      <p>프로젝트 관련 자료는 승인된 관리 인원에 한하여 열람할 수 있다.</p>
+      <div class="stamp">문서 관리번호 : ARK-002<br>자료 분류 : 프로젝트 개요</div>`
+  },
+  result: {
+    title:"실험 결과",
+    code:"ARK-003",
+    level:"1급 기밀",
+    body:`
+      <h3>Ⅰ. 종합 관찰 결과</h3>
+      <p>대상 실험체 ARK-01에 대한 실험 및 관찰 결과를 기록하는 문서이다.</p>
+      <h3>Ⅱ. 확인된 이상 반응</h3>
+      <p>실험 부작용에 따른 신체 붕괴 현상이 확인됨.</p>
+      <h3>Ⅲ. 현재 평가</h3>
+      <p>대상자의 신체 상태는 지속적으로 악화되고 있으며, 정상적인 상태 회복 여부는 확인되지 않았다.</p>
+      <h3>Ⅳ. 후속 조치</h3>
+      <p>추가 관찰 및 관리 방침은 별도 승인 절차에 따라 결정한다.</p>
+      <div class="stamp">문서 관리번호 : ARK-003<br>자료 분류 : 실험 결과 보고</div>`
+  }
+};
+
+function openDoc(key){
+  const doc=docs[key];
+  const content=document.getElementById("docContent");
+  if(key==="disposal"){
+    document.getElementById("docTitle").textContent="접근 권한 확인";
+    content.innerHTML=`
+      <div class="locked">
+        <div class="lock-icon">▣</div>
+        <h3>문서 열람 권한이 없습니다.</h3>
+        <p>본 문서는 특별 취급 자료로 분류되어 있습니다.</p>
+        <p>상위 승인 권한 확인 후 열람할 수 있습니다.</p>
+        <p><strong>문서번호 : ARK-004</strong></p>
+        <p><span class="status">ACCESS DENIED</span></p>
+      </div>`;
+  } else {
+    document.getElementById("docTitle").textContent=doc.title;
+    content.innerHTML=`
+      <div class="doc-meta">
+        <div><label>문서번호</label><strong>${doc.code}</strong></div>
+        <div><label>보안등급</label><strong>${doc.level}</strong></div>
+        <div><label>대상자</label><strong>ASHTON MILLER</strong></div>
+        <div><label>식별 코드</label><strong>ARK-01</strong></div>
+      </div>
+      ${doc.body}`;
+  }
+  document.getElementById("overlay").classList.add("show");
 }
-document.getElementById("docno").textContent= docs[i][0];
-document.getElementById("docitle").텍스트 내용 = docs[i][1];
-document.getElementById("docbody").innerHTML=docs[i][2];
-document.getElementById("집").style.display="없음";
-document.getElementById("detail").style.display="block";
-window.scrollTo(0,0);
+function closeDoc(){
+  document.getElementById("overlay").classList.remove("show");
 }
-함수 goHome(){
-document.getElementById("detail").style.display="없음";
-document.getElementById("홈").style.display="block";
-window.scrollTo(0,0);
+function outsideClose(e){
+  if(e.target.id==="overlay")closeDoc();
+}
+function showHome(){
+  document.querySelectorAll(".menu").forEach(x=>x.classList.remove("active"));
+  event.currentTarget.classList.add("active");
+  closeDoc();
 }
 </script>
 </body>
